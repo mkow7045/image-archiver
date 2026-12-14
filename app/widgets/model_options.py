@@ -60,8 +60,8 @@ class ModelOptions(QDialog):
 
         self.combo_model = QComboBox()
         self.combo_model.addItem("YOLOv8", "yolov8")
-        self.combo_model.addItem("YOLOv11", "yolo11")
-        self.combo_model.addItem("YOLOv26", "yolo26")
+        self.combo_model.addItem("YOLO11", "yolo11")
+        self.combo_model.addItem("YOLO26", "yolo26")
         self.combo_model.setCurrentIndex(0)
 
         self.combo_model_size = QComboBox()
@@ -75,7 +75,6 @@ class ModelOptions(QDialog):
         self.combo_rcnn = QComboBox()
         self.combo_rcnn.addItem("fasterrcnn_resnet50", "fasterrcnn_resnet50")
         self.combo_rcnn.addItem("fasterrcnn_mobilenet", "fasterrcnn_mobilenet")
-        self.combo_rcnn.addItem("retinanet_resnet50", "retinanet_resnet50")
         self.combo_rcnn.setCurrentIndex(0)
 
         self.accept_model_rcnn = QPushButton("Load model")

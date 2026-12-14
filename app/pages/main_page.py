@@ -11,20 +11,26 @@ from app.widgets import ModelOptions
 from detectors import RCNNDetector
 
 
+import sys
+import os
+
+RUN_METRICS = 'metrics' in sys.argv
+
+
 
 class MainPage(QWidget):
     def __init__(self,state_manager,database_manager):
         super().__init__()
         self.state_manager = state_manager
         self.database_manager = database_manager
-        self.detector = YOLODetector("yolov8n.pt",state_manager,parent=self)
+        self.detector = YOLODetector("yolov8l.pt",state_manager,parent=self)
         layout_single_detection_page = QHBoxLayout()
         layout_archiver_page = QHBoxLayout()
         self.preview = ImagePreview(state_manager)
 
         
 
-        self.archiver_options = ArchiverOptions(state_manager,self.detector,database_manager)
+        self.archiver_options = ArchiverOptions(state_manager,database_manager)
         self.archiver_main = Archiver(state_manager, database_manager)
         archiver_page = QWidget()
         layout_archiver_page.addWidget(self.archiver_main, stretch=7)
@@ -101,10 +107,14 @@ class MainPage(QWidget):
         if(isinstance(self.detector, YOLODetector)):
             self.detector = RCNNDetector(model_name,self.state_manager)
         self.detector.set_model(model_name)
-        self.detector.validate(
-                images_dir=r'C:\Users\desu\Desktop\git\image-archiver\detectors\images',
-                annotations_dir=r'C:\Users\desu\Desktop\git\image-archiver\detectors\annotations'
-                )
+        if RUN_METRICS:
+            project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            img_dir = os.path.join(project_root, 'detectors', 'images')
+            ann_dir = os.path.join(project_root, 'detectors', 'annotations')
+            self.detector.validate(
+                    images_dir=img_dir,
+                    annotations_dir=ann_dir
+                    )
 
     def load_yolo_model(self,model_name):
         if(isinstance(self.detector, RCNNDetector)):

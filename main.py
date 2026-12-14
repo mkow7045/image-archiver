@@ -7,7 +7,6 @@ from state_manager import StateManager
 from database_manager import DatabaseManager
 import qdarkstyle
 
-
 def main():
     app = QApplication(sys.argv)
     app.setStyleSheet(qdarkstyle.load_stylesheet_pyqt6())

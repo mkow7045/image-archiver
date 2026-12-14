@@ -1,7 +1,5 @@
-yamlpath: C:/Users/desu/Desktop/git/image-archiver/detectors
-
-train: images  # YOLO requires this even for test-only
-val: images    # YOLO requires this even for test-only
+train: images
+val: images
 test: images
 
 names:

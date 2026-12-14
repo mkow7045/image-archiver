@@ -14,7 +14,7 @@ class ArchiverOptions(QWidget):
     detection_start = pyqtSignal(str)
 
 
-    def __init__(self, state_manager,detector, database_manager):
+    def __init__(self, state_manager, database_manager):
         super().__init__()
         layout = QVBoxLayout()
 

@@ -185,9 +185,10 @@ class ExportOptions(QDialog):
 
         if text.endswith('_'):
             text = text[:-1]
+
+        if text and not text.endswith('-'):
+            text += '-'
         
-        if text:
-            text += '-' 
 
         text += og_hash[:8]
         if self.date_checkbox.isChecked():

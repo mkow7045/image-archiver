@@ -1,7 +1,7 @@
 from common import *
 import torch
 from torchvision import transforms
-from torchvision.models.detection import fasterrcnn_resnet50_fpn_v2, FasterRCNN_ResNet50_FPN_V2_Weights, fasterrcnn_mobilenet_v3_large_fpn, FasterRCNN_MobileNet_V3_Large_FPN_Weights, retinanet_resnet50_fpn, RetinaNet_ResNet50_FPN_Weights
+from torchvision.models.detection import fasterrcnn_resnet50_fpn_v2, FasterRCNN_ResNet50_FPN_V2_Weights, fasterrcnn_mobilenet_v3_large_fpn, FasterRCNN_MobileNet_V3_Large_FPN_Weights
 from PIL import Image
 from .rcnn_validator import validate_rcnn
 
@@ -11,7 +11,6 @@ class RCNNDetector():
         self.state_manager = state_manager
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         
-        # Initialize model and weights
         self.model, self.weights = self.load_model(model_name)
         self.model.to(self.device)
         self.model.eval()
@@ -27,9 +26,6 @@ class RCNNDetector():
         elif model_name == "fasterrcnn_mobilenet":
             weights = FasterRCNN_MobileNet_V3_Large_FPN_Weights.DEFAULT
             model = fasterrcnn_mobilenet_v3_large_fpn(weights=weights)
-        elif model_name == "retinanet_resnet50":
-            weights = RetinaNet_ResNet50_FPN_Weights.DEFAULT
-            model = retinanet_resnet50_fpn(weights=weights)
         else:
             raise ValueError(f"Unknown model: {model_name}")
         
@@ -41,7 +37,6 @@ class RCNNDetector():
         self.model.to(self.device)
         self.model.eval()
         
-        # Update state manager with new class names
         self.state_manager.model_name = model_name
         self.state_manager.class_names = {i: name for i, name in enumerate(self.weights.meta["categories"])}
 
